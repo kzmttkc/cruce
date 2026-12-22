@@ -139,7 +139,7 @@ describe.sequential("optional vet402 gate on buy (x402) before the agent wallet 
     vetCalls.length = 0;
     await expect(rent()).rejects.toThrow(/vet402 BLOCK/);
     expect(signed).toBe(before);
-    expect(vetCalls.some((c) => c.url === `/api/v1/resolve?method=POST&q=${encodeURIComponent(browserUrl)}` && !c.auth)).toBe(true);
+    expect(vetCalls.some((c) => c.url === `/api/v1/resolve?method=POST&network=eip155%3A42220&q=${encodeURIComponent(browserUrl)}` && !c.auth)).toBe(true);
   });
 
   it("vet402 ALLOW lets the call through, asked with the key, for this URL as a payer", async () => {

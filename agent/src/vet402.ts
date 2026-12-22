@@ -46,12 +46,12 @@ export async function checkBeforePay(url: string, method: string): Promise<Vet40
     const k = `${method} ${url}`;
     let id = ids.get(k);
     if (!id) {
-      const r = (await getJson(`${api()}/resolve?method=${method}&q=${encodeURIComponent(url)}`)) as Resolved;
+      const r = (await getJson(`${api()}/resolve?method=${method}&network=eip155%3A42220&q=${encodeURIComponent(url)}`)) as Resolved;
       id = r?.resource?.resource_id;
       if (!id) return { checked: false, note: missNote(r, url) };
       ids.set(k, id);
     }
-    const d = (await getJson(`${api()}/resources/${id}/decision?role=payer`, { authorization: `Bearer ${key}` })) as {
+    const d = (await getJson(`${api()}/resources/${id}/decision?role=payer&network=eip155%3A42220`, { authorization: `Bearer ${key}` })) as {
       recommendation?: string;
     } | null;
     return { checked: true, recommendation: d?.recommendation, resourceId: id };
